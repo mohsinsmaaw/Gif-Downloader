@@ -9,7 +9,7 @@ on:
 jobs:
   build-macos:
     name: Build macOS (.app + .dmg)
-    runs-on: macos-latest
+    runs-on: macos-15
 
     steps:
       - name: Checkout repository
@@ -24,6 +24,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+
+      - name: Place icon files in assets/
+        run: |
+          mkdir -p assets
+          [ -f icon.png ] && cp -f icon.png assets/ || true
+          [ -f icon.ico ] && cp -f icon.ico assets/ || true
 
       - name: Build .app and .dmg
         run: python build_mac.py
